@@ -76,5 +76,8 @@
   },
   "octokit": {
     "openapi-version": "23.0.1"
+  },
+  "engines": {
+    "node": ">= 24"
   }
 }
