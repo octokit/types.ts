@@ -276,6 +276,66 @@
   },
   {
     "method": "POST",
+    "url": "/orgs/{org}/actions/policies",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#create-an-organization-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "name" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "enforcement"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "conditions" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "rules" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].id"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_events"
+      }
+    ],
+    "responses": [
+      { "code": 201 },
+      { "code": 404 },
+      { "code": 422 },
+      { "code": 500 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "POST",
     "url": "/orgs/{org}/actions/variables",
     "documentationUrl": "https://docs.github.com/rest/actions/variables#create-an-organization-variable",
     "parameters": [
@@ -333,6 +393,67 @@
       { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" }
     ],
     "responses": [{ "code": 201 }],
+    "renamed": null
+  },
+  {
+    "method": "POST",
+    "url": "/repos/{owner}/{repo}/actions/policies",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#create-a-repository-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "name" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "enforcement"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "conditions" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "rules" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].id"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_events"
+      }
+    ],
+    "responses": [
+      { "code": 201 },
+      { "code": 404 },
+      { "code": 422 },
+      { "code": 500 }
+    ],
     "renamed": null
   },
   {
@@ -541,6 +662,17 @@
   },
   {
     "method": "DELETE",
+    "url": "/orgs/{org}/actions/policies/{policy_id}",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#delete-an-organization-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "policy_id" }
+    ],
+    "responses": [{ "code": 204 }, { "code": 404 }, { "code": 500 }],
+    "renamed": null
+  },
+  {
+    "method": "DELETE",
     "url": "/orgs/{org}/actions/secrets/{secret_name}",
     "documentationUrl": "https://docs.github.com/rest/actions/secrets#delete-an-organization-secret",
     "parameters": [
@@ -559,6 +691,18 @@
       { "alias": null, "deprecated": null, "in": "PATH", "name": "name" }
     ],
     "responses": [{ "code": 204 }],
+    "renamed": null
+  },
+  {
+    "method": "DELETE",
+    "url": "/repos/{owner}/{repo}/actions/policies/{policy_id}",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#delete-a-repository-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "policy_id" }
+    ],
+    "responses": [{ "code": 204 }, { "code": 404 }, { "code": 500 }],
     "renamed": null
   },
   {
@@ -729,6 +873,19 @@
       { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
       { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
       { "alias": null, "deprecated": null, "in": "PATH", "name": "job_id" }
+    ],
+    "responses": [{ "code": 302 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs",
+    "documentationUrl": "https://docs.github.com/rest/actions/workflow-jobs#download-step-logs-for-a-workflow-run-job",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "job_id" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "step_number" }
     ],
     "responses": [{ "code": 302 }],
     "renamed": null
@@ -1314,6 +1471,35 @@
   },
   {
     "method": "GET",
+    "url": "/orgs/{org}/actions/policies",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#list-organization-actions-policies",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "QUERY",
+        "name": "has_parents"
+      }
+    ],
+    "responses": [{ "code": 200 }, { "code": 404 }, { "code": 500 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/orgs/{org}/actions/policies/{policy_id}",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#get-an-organization-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "policy_id" }
+    ],
+    "responses": [{ "code": 200 }, { "code": 404 }, { "code": 500 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
     "url": "/orgs/{org}/actions/secrets/public-key",
     "documentationUrl": "https://docs.github.com/rest/actions/secrets#get-an-organization-public-key",
     "parameters": [
@@ -1379,6 +1565,37 @@
   },
   {
     "method": "GET",
+    "url": "/repos/{owner}/{repo}/actions/policies",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#list-repository-actions-policies",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "QUERY",
+        "name": "has_parents"
+      }
+    ],
+    "responses": [{ "code": 200 }, { "code": 404 }, { "code": 500 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/repos/{owner}/{repo}/actions/policies/{policy_id}",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#get-a-repository-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "policy_id" }
+    ],
+    "responses": [{ "code": 200 }, { "code": 404 }, { "code": 500 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
     "url": "/repos/{owner}/{repo}/actions/permissions",
     "documentationUrl": "https://docs.github.com/rest/actions/permissions#get-github-actions-permissions-for-a-repository",
     "parameters": [
@@ -1431,6 +1648,29 @@
       { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
       { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
       { "alias": null, "deprecated": null, "in": "PATH", "name": "run_id" }
+    ],
+    "responses": [{ "code": 200 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/orgs/{org}/actions/runners/deprecations/{version}",
+    "documentationUrl": "https://docs.github.com/rest/actions/self-hosted-runners#get-runner-version-end-of-life-schedule-for-an-organization",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "version" }
+    ],
+    "responses": [{ "code": 200 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/repos/{owner}/{repo}/actions/runners/deprecations/{version}",
+    "documentationUrl": "https://docs.github.com/rest/actions/self-hosted-runners#get-runner-version-end-of-life-schedule-for-a-repository",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "version" }
     ],
     "responses": [{ "code": 200 }],
     "renamed": null
@@ -3023,6 +3263,67 @@
     "renamed": null
   },
   {
+    "method": "PUT",
+    "url": "/orgs/{org}/actions/policies/{policy_id}",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#update-an-organization-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "policy_id" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "name" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "enforcement"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "conditions" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "rules" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].id"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_events"
+      }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 404 },
+      { "code": 422 },
+      { "code": 500 }
+    ],
+    "renamed": null
+  },
+  {
     "method": "PATCH",
     "url": "/orgs/{org}/actions/variables/{name}",
     "documentationUrl": "https://docs.github.com/rest/actions/variables#update-an-organization-variable",
@@ -3039,6 +3340,68 @@
       }
     ],
     "responses": [{ "code": 204 }],
+    "renamed": null
+  },
+  {
+    "method": "PUT",
+    "url": "/repos/{owner}/{repo}/actions/policies/{policy_id}",
+    "documentationUrl": "https://docs.github.com/rest/actions/policies#update-a-repository-actions-policy",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "policy_id" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "name" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "enforcement"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "conditions" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "rules" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].id"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_actors[].type"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.allowed_events"
+      }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 404 },
+      { "code": 422 },
+      { "code": 500 }
+    ],
     "renamed": null
   },
   {
@@ -3167,6 +3530,19 @@
       { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" }
     ],
     "responses": [{ "code": 200 }, { "code": 404 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/repos/{owner}/{repo}/stargazers/history",
+    "documentationUrl": "https://docs.github.com/rest/activity/starring#get-repository-star-history",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" }
+    ],
+    "responses": [{ "code": 200 }, { "code": 422 }],
     "renamed": null
   },
   {
@@ -4741,6 +5117,12 @@
         "alias": null,
         "deprecated": null,
         "in": "BODY",
+        "name": "permissions.organization_external_properties_for_repos"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
         "name": "permissions.organization_announcement_banners"
       },
       {
@@ -5084,7 +5466,7 @@
   {
     "method": "GET",
     "url": "/app/installations",
-    "documentationUrl": "https://docs.github.com/enterprise-server@3.9/rest/apps/apps#list-installations-for-the-authenticated-app",
+    "documentationUrl": "https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app",
     "parameters": [
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
@@ -5537,6 +5919,12 @@
         "alias": null,
         "deprecated": null,
         "in": "BODY",
+        "name": "permissions.organization_external_properties_for_repos"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
         "name": "permissions.organization_announcement_banners"
       },
       {
@@ -5770,7 +6158,8 @@
         "in": "BODY",
         "name": "budget_product_sku"
       },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "user" }
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "user" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "expires_at" }
     ],
     "responses": [
       { "code": 200 },
@@ -6069,31 +6458,7 @@
         "in": "BODY",
         "name": "budget_alerting.alert_recipients"
       },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "budget_scope"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "budget_entity_name"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "budget_type"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "budget_product_sku"
-      },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "user" }
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "expires_at" }
     ],
     "responses": [
       { "code": 200 },
@@ -6744,7 +7109,7 @@
   {
     "method": "GET",
     "url": "/classrooms/{classroom_id}",
-    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closing-down---get-a-classroom",
+    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closed---get-a-classroom",
     "parameters": [
       {
         "alias": null,
@@ -6753,13 +7118,13 @@
         "name": "classroom_id"
       }
     ],
-    "responses": [{ "code": 200 }, { "code": 404 }, { "code": 410 }],
+    "responses": [{ "code": 410 }],
     "renamed": null
   },
   {
     "method": "GET",
     "url": "/assignments/{assignment_id}",
-    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closing-down---get-an-assignment",
+    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closed---get-an-assignment",
     "parameters": [
       {
         "alias": null,
@@ -6768,13 +7133,13 @@
         "name": "assignment_id"
       }
     ],
-    "responses": [{ "code": 200 }, { "code": 404 }, { "code": 410 }],
+    "responses": [{ "code": 410 }],
     "renamed": null
   },
   {
     "method": "GET",
     "url": "/assignments/{assignment_id}/grades",
-    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closing-down---get-assignment-grades",
+    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closed---get-assignment-grades",
     "parameters": [
       {
         "alias": null,
@@ -6783,52 +7148,45 @@
         "name": "assignment_id"
       }
     ],
-    "responses": [{ "code": 200 }, { "code": 404 }, { "code": 410 }],
+    "responses": [{ "code": 410 }],
     "renamed": null
   },
   {
     "method": "GET",
     "url": "/assignments/{assignment_id}/accepted_assignments",
-    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closing-down---list-accepted-assignments-for-an-assignment",
+    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closed---list-accepted-assignments-for-an-assignment",
     "parameters": [
       {
         "alias": null,
         "deprecated": null,
         "in": "PATH",
         "name": "assignment_id"
-      },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" }
+      }
     ],
-    "responses": [{ "code": 200 }, { "code": 410 }],
+    "responses": [{ "code": 410 }],
     "renamed": null
   },
   {
     "method": "GET",
     "url": "/classrooms/{classroom_id}/assignments",
-    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closing-down---list-assignments-for-a-classroom",
+    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closed---list-assignments-for-a-classroom",
     "parameters": [
       {
         "alias": null,
         "deprecated": null,
         "in": "PATH",
         "name": "classroom_id"
-      },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" }
+      }
     ],
-    "responses": [{ "code": 200 }, { "code": 410 }],
+    "responses": [{ "code": 410 }],
     "renamed": null
   },
   {
     "method": "GET",
     "url": "/classrooms",
-    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closing-down---list-classrooms",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" }
-    ],
-    "responses": [{ "code": 200 }, { "code": 410 }],
+    "documentationUrl": "https://docs.github.com/rest/classroom/classroom#closed---list-classrooms",
+    "parameters": [],
+    "responses": [{ "code": 410 }],
     "renamed": null
   },
   {
@@ -7041,6 +7399,27 @@
       { "code": 404 },
       { "code": 503 }
     ],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/repos/{owner}/{repo}/code-scanning/ai-scan",
+    "documentationUrl": "https://docs.github.com/rest/code-scanning/code-scanning#get-ai-scan-enablement-for-a-repository",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" }
+    ],
+    "responses": [{ "code": 200 }, { "code": 403 }, { "code": 404 }],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/orgs/{org}/code-scanning/ai-scan",
+    "documentationUrl": "https://docs.github.com/rest/code-scanning/code-scanning#get-the-ai-scan-setting-for-an-organization",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" }
+    ],
+    "responses": [{ "code": 200 }, { "code": 403 }, { "code": 404 }],
     "renamed": null
   },
   {
@@ -7342,6 +7721,39 @@
   },
   {
     "method": "PATCH",
+    "url": "/repos/{owner}/{repo}/code-scanning/ai-scan",
+    "documentationUrl": "https://docs.github.com/rest/code-scanning/code-scanning#update-ai-scan-enablement-for-a-repository",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "pr_scan" }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "PATCH",
+    "url": "/orgs/{org}/code-scanning/ai-scan",
+    "documentationUrl": "https://docs.github.com/rest/code-scanning/code-scanning#update-the-ai-scan-setting-for-an-organization",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "pr_scan" }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "PATCH",
     "url": "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}",
     "documentationUrl": "https://docs.github.com/rest/code-scanning/code-scanning#update-a-code-scanning-alert",
     "parameters": [
@@ -7479,7 +7891,7 @@
         "name": "selected_repository_ids"
       }
     ],
-    "responses": [{ "code": 202 }],
+    "responses": [{ "code": 202 }, { "code": 403 }],
     "renamed": null
   },
   {
@@ -11234,7 +11646,8 @@
       { "code": 200 },
       { "code": 304 },
       { "code": 403 },
-      { "code": 404 }
+      { "code": 404 },
+      { "code": 410 }
     ],
     "renamed": null
   },
@@ -11646,6 +12059,7 @@
       { "code": 403 },
       { "code": 404 },
       { "code": 409 },
+      { "code": 410 },
       { "code": 422 }
     ],
     "renamed": null
@@ -11895,329 +12309,6 @@
     "documentationUrl": "https://docs.github.com/rest/emojis/emojis#get-emojis",
     "parameters": [],
     "responses": [{ "code": 200 }, { "code": 304 }],
-    "renamed": null
-  },
-  {
-    "method": "PUT",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-members#add-team-member",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "username" }
-    ],
-    "responses": [{ "code": 201 }],
-    "renamed": null
-  },
-  {
-    "method": "POST",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/add",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-members#bulk-add-team-members",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "usernames" }
-    ],
-    "responses": [{ "code": 200 }],
-    "renamed": null
-  },
-  {
-    "method": "POST",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/remove",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-members#bulk-remove-team-members",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "usernames" }
-    ],
-    "responses": [{ "code": 200 }],
-    "renamed": null
-  },
-  {
-    "method": "GET",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-members#get-enterprise-team-membership",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "username" }
-    ],
-    "responses": [{ "code": 200 }],
-    "renamed": null
-  },
-  {
-    "method": "GET",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-members#list-members-in-an-enterprise-team",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" }
-    ],
-    "responses": [{ "code": 200 }],
-    "renamed": null
-  },
-  {
-    "method": "DELETE",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/memberships/{username}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-members#remove-team-membership",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "username" }
-    ],
-    "responses": [{ "code": 204 }, { "code": 403 }],
-    "renamed": null
-  },
-  {
-    "method": "PUT",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-organizations#add-an-organization-assignment",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" }
-    ],
-    "responses": [{ "code": 201 }],
-    "renamed": null
-  },
-  {
-    "method": "POST",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/add",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-organizations#add-organization-assignments",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "organization_slugs"
-      }
-    ],
-    "responses": [{ "code": 200 }],
-    "renamed": null
-  },
-  {
-    "method": "POST",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/remove",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-organizations#remove-organization-assignments",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "organization_slugs"
-      }
-    ],
-    "responses": [{ "code": 204 }],
-    "renamed": null
-  },
-  {
-    "method": "DELETE",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-organizations#delete-an-organization-assignment",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" }
-    ],
-    "responses": [{ "code": 204 }],
-    "renamed": null
-  },
-  {
-    "method": "GET",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations/{org}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-organizations#get-organization-assignment",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" }
-    ],
-    "responses": [{ "code": 200 }, { "code": 404 }],
-    "renamed": null
-  },
-  {
-    "method": "GET",
-    "url": "/enterprises/{enterprise}/teams/{enterprise-team}/organizations",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-team-organizations#get-organization-assignments",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "PATH",
-        "name": "enterprise-team"
-      },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" }
-    ],
-    "responses": [{ "code": 200 }],
-    "renamed": null
-  },
-  {
-    "method": "POST",
-    "url": "/enterprises/{enterprise}/teams",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-teams#create-an-enterprise-team",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "name" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "description"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "sync_to_organizations"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "organization_selection_type"
-      },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "group_id" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "notification_setting"
-      }
-    ],
-    "responses": [{ "code": 201 }],
-    "renamed": null
-  },
-  {
-    "method": "DELETE",
-    "url": "/enterprises/{enterprise}/teams/{team_slug}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-teams#delete-an-enterprise-team",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "team_slug" }
-    ],
-    "responses": [{ "code": 204 }, { "code": 403 }],
-    "renamed": null
-  },
-  {
-    "method": "GET",
-    "url": "/enterprises/{enterprise}/teams/{team_slug}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-teams#get-an-enterprise-team",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "team_slug" }
-    ],
-    "responses": [{ "code": 200 }, { "code": 403 }],
-    "renamed": null
-  },
-  {
-    "method": "GET",
-    "url": "/enterprises/{enterprise}/teams",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-teams#list-enterprise-teams",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" }
-    ],
-    "responses": [{ "code": 200 }, { "code": 403 }],
-    "renamed": null
-  },
-  {
-    "method": "PATCH",
-    "url": "/enterprises/{enterprise}/teams/{team_slug}",
-    "documentationUrl": "https://docs.github.com/rest/enterprise-teams/enterprise-teams#update-an-enterprise-team",
-    "parameters": [
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "enterprise" },
-      { "alias": null, "deprecated": null, "in": "PATH", "name": "team_slug" },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "name" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "description"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "sync_to_organizations"
-      },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "organization_selection_type"
-      },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "group_id" },
-      {
-        "alias": null,
-        "deprecated": null,
-        "in": "BODY",
-        "name": "notification_setting"
-      }
-    ],
-    "responses": [{ "code": 200 }, { "code": 403 }],
     "renamed": null
   },
   {
@@ -13193,6 +13284,12 @@
         "deprecated": null,
         "in": "BODY",
         "name": "max_open_pull_requests"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "include_drafts"
       }
     ],
     "responses": [
@@ -13217,6 +13314,12 @@
         "deprecated": null,
         "in": "BODY",
         "name": "max_open_pull_requests"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "include_drafts"
       }
     ],
     "responses": [
@@ -13332,6 +13435,31 @@
     "responses": [
       { "code": 200 },
       { "code": 301 },
+      { "code": 404 },
+      { "code": 410 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "POST",
+    "url": "/repos/{owner}/{repo}/issues/{issue_number}/relates_to",
+    "documentationUrl": "https://docs.github.com/rest/issues/issues#add-a-related-issue",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "PATH",
+        "name": "issue_number"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "issue_id" }
+    ],
+    "responses": [
+      { "code": 201 },
+      { "code": 301 },
+      { "code": 403 },
       { "code": 404 },
       { "code": 410 },
       { "code": 422 }
@@ -13462,7 +13590,13 @@
         "in": "BODY",
         "name": "issue_field_values[].value"
       },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "type" }
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "type" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "parent_issue_id"
+      }
     ],
     "responses": [
       { "code": 201 },
@@ -14084,6 +14218,30 @@
   },
   {
     "method": "GET",
+    "url": "/repos/{owner}/{repo}/issues/{issue_number}/relates_to",
+    "documentationUrl": "https://docs.github.com/rest/issues/issues#list-issues-related-to-an-issue",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "PATH",
+        "name": "issue_number"
+      },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
+      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 301 },
+      { "code": 404 },
+      { "code": 410 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "GET",
     "url": "/repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
     "documentationUrl": "https://docs.github.com/rest/issues/sub-issues#list-sub-issues",
     "parameters": [
@@ -14250,6 +14408,32 @@
     "responses": [
       { "code": 200 },
       { "code": 301 },
+      { "code": 404 },
+      { "code": 410 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "DELETE",
+    "url": "/repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}",
+    "documentationUrl": "https://docs.github.com/rest/issues/issues#remove-a-related-issue",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "PATH",
+        "name": "issue_number"
+      },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "issue_id" }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 301 },
+      { "code": 400 },
+      { "code": 400 },
+      { "code": 403 },
       { "code": 404 },
       { "code": 410 }
     ],
@@ -14528,7 +14712,13 @@
       { "alias": null, "deprecated": null, "in": "PATH", "name": "name" },
       { "alias": null, "deprecated": null, "in": "BODY", "name": "new_name" },
       { "alias": null, "deprecated": null, "in": "BODY", "name": "color" },
-      { "alias": null, "deprecated": null, "in": "BODY", "name": "description" }
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "description"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "archived" }
     ],
     "responses": [{ "code": 200 }],
     "renamed": null
@@ -16084,6 +16274,157 @@
       }
     ],
     "responses": [{ "code": 204 }],
+    "renamed": null
+  },
+  {
+    "method": "PATCH",
+    "url": "/orgs/{org}/properties/installations/values",
+    "documentationUrl": "https://docs.github.com/rest/orgs/custom-properties#create-or-update-external-custom-property-values-for-organization-repositories",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "repository_names"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "properties" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "properties[].property_name"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "properties[].value"
+      }
+    ],
+    "responses": [
+      { "code": 204 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "PATCH",
+    "url": "/orgs/{org}/properties/installations/values/{property_name}",
+    "documentationUrl": "https://docs.github.com/rest/orgs/custom-properties#create-or-update-external-custom-property-values-for-a-property-across-organization-repositories",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "PATH",
+        "name": "property_name"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "repository_values"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "repository_values[].repository_name"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "repository_values[].value"
+      }
+    ],
+    "responses": [
+      { "code": 204 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "DELETE",
+    "url": "/orgs/{org}/properties/installations/values/{property_name}",
+    "documentationUrl": "https://docs.github.com/rest/orgs/custom-properties#remove-all-external-custom-property-values-for-a-property-across-all-organization-repositories",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "PATH",
+        "name": "property_name"
+      }
+    ],
+    "responses": [
+      { "code": 204 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/orgs/{org}/properties/installations",
+    "documentationUrl": "https://docs.github.com/rest/orgs/custom-properties#get-registered-app-installations-for-external-custom-properties",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "GET",
+    "url": "/orgs/{org}/properties/installations/schema",
+    "documentationUrl": "https://docs.github.com/rest/orgs/custom-properties#get-all-external-custom-properties-for-a-github-app-installation-in-an-organization",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" }
+    ],
+    "responses": [
+      { "code": 200 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
+    "renamed": null
+  },
+  {
+    "method": "POST",
+    "url": "/orgs/{org}/properties/installations",
+    "documentationUrl": "https://docs.github.com/rest/orgs/custom-properties#register-an-app-installation-for-external-custom-properties",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "org" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "installation_id"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "display_name"
+      }
+    ],
+    "responses": [
+      { "code": 201 },
+      { "code": 403 },
+      { "code": 404 },
+      { "code": 422 }
+    ],
     "renamed": null
   },
   {
@@ -19550,6 +19891,7 @@
       { "code": 304 },
       { "code": 404 },
       { "code": 406 },
+      { "code": 422 },
       { "code": 500 },
       { "code": 503 }
     ],
@@ -19600,7 +19942,7 @@
       { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
       { "alias": null, "deprecated": null, "in": "PATH", "name": "comment_id" }
     ],
-    "responses": [{ "code": 200 }, { "code": 404 }],
+    "responses": [{ "code": 200 }, { "code": 304 }, { "code": 404 }],
     "renamed": null
   },
   {
@@ -19833,6 +20175,12 @@
         "deprecated": null,
         "in": "BODY",
         "name": "merge_action"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "bypass_rules"
       }
     ],
     "responses": [
@@ -19874,6 +20222,30 @@
     "method": "POST",
     "url": "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers",
     "documentationUrl": "https://docs.github.com/rest/reference/pulls#request-reviewers-for-a-pull-request",
+    "parameters": [
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
+      { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "PATH",
+        "name": "pull_number"
+      },
+      { "alias": null, "deprecated": null, "in": "BODY", "name": "reviewers" },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "team_reviewers"
+      }
+    ],
+    "responses": [{ "code": 201 }, { "code": 403 }, { "code": 422 }],
+    "renamed": null
+  },
+  {
+    "method": "POST",
+    "url": "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest",
+    "documentationUrl": "https://docs.github.com/rest/pulls/review-requests#rerequest-reviewers-for-a-pull-request",
     "parameters": [
       { "alias": null, "deprecated": null, "in": "PATH", "name": "owner" },
       { "alias": null, "deprecated": null, "in": "PATH", "name": "repo" },
@@ -20462,6 +20834,7 @@
       { "code": 200 },
       { "code": 200 },
       { "code": 404 },
+      { "code": 422 },
       { "code": 500 },
       { "code": 503 }
     ],
@@ -21894,6 +22267,24 @@
         "alias": null,
         "deprecated": null,
         "in": "BODY",
+        "name": "rules[].parameters.severity"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.max_coverage_drop"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.minimum_coverage"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
         "name": "rules[].parameters.review_draft_pull_requests"
       },
       {
@@ -22820,6 +23211,7 @@
       { "code": 404 },
       { "code": 409 },
       { "code": 422 },
+      { "code": 429 },
       { "code": 500 },
       { "code": 503 }
     ],
@@ -23697,6 +24089,8 @@
       { "code": 400 },
       { "code": 404 },
       { "code": 409 },
+      { "code": 422 },
+      { "code": 429 },
       { "code": 500 }
     ],
     "renamed": null
@@ -25688,6 +26082,24 @@
         "alias": null,
         "deprecated": null,
         "in": "BODY",
+        "name": "rules[].parameters.severity"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.max_coverage_drop"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
+        "name": "rules[].parameters.minimum_coverage"
+      },
+      {
+        "alias": null,
+        "deprecated": null,
+        "in": "BODY",
         "name": "rules[].parameters.review_draft_pull_requests"
       },
       {
@@ -26449,8 +26861,6 @@
       },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "sort" },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "direction" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "before" },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "after" }
     ],
@@ -26483,8 +26893,6 @@
       },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "sort" },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "direction" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "page" },
-      { "alias": null, "deprecated": null, "in": "QUERY", "name": "per_page" },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "before" },
       { "alias": null, "deprecated": null, "in": "QUERY", "name": "after" }
     ],
